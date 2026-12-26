@@ -36,6 +36,12 @@ model scores, charts and the most surprising days, with real dates.
 cd analysis && python make_results.py data/wiser.db
 ```
 
+## Before-and-after experiments
+
+`run_experiment.py` compares the house before and after a change such as new blinds:
+whole-house gas against the model's expectation, and each room's overnight cooling rate.
+It prints to the terminal and writes nothing. The options are at the top of the file.
+
 ## Data and privacy
 
 The database itself never goes in the repo: `analysis/data/` and `analysis/output/`
