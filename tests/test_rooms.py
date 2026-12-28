@@ -77,10 +77,10 @@ def test_too_little_data_gives_no_number(raw):
     assert np.isnan(rm.fit_room(few, boot=0).values["loss"])
 
 
-def test_public_names_hide_real_ones():
-    names = rm.public_names(["Zed's Bedroom", "Conservatory", "Amy's Bedroom", "Lounge"])
-    assert names == {"Conservatory": "Conservatory", "Amy's Bedroom": "Room A", "Lounge": "Room B",
-                     "Zed's Bedroom": "Room C"}
+def test_public_names_name_nobody():
+    names = rm.public_names(["Zed's Bedroom", "Conservatory", "Amy's Bedroom", "Top Bathroom", "Master Bedroom", "Amy"])
+    assert names == {"Zed's Bedroom": "Bedroom 1", "Conservatory": "Conservatory", "Amy's Bedroom": "Bedroom 2",
+                     "Top Bathroom": "Top bathroom", "Master Bedroom": "Bedroom 3", "Amy": "Bedroom 4"}
 
 
 def test_results_page_is_written_without_private_names(raw, tmp_path):
@@ -88,7 +88,7 @@ def test_results_page_is_written_without_private_names(raw, tmp_path):
                    demand=raw["demand"].rename(columns={"Office": "Zed's Bedroom"}))
     page, _ = rr.write_results_page(renamed, tmp_path, "December 2026", "MADE-UP DEMO DATA", boot=10)
     text = page.read_text(encoding="utf-8")
-    assert "Zed" not in text and "Lounge" not in text and "Room A" in text
+    assert "Zed" not in text and "Bedroom 1" in text
     for img in ("loss", "nights"):
         assert (tmp_path / "img" / "02_rooms" / (img + ".png")).stat().st_size > 1000
     for block in text.split("\n\n"):
@@ -100,7 +100,7 @@ def test_results_page_is_written_without_private_names(raw, tmp_path):
 def test_committed_page_names_no_one():
     page = open(os.path.join(HERE, "..", "analysis", "results", "02_rooms.md"), encoding="utf-8").read()
     rooms = re.findall(r"^\| ([^|]+?) \|", page, re.M)
-    assert rooms and all(r in ("Room", "Conservatory") or re.fullmatch(r"Room [A-Z]", r) for r in rooms)
+    assert rooms and all(r == "Room" or r.lower() in rm.ORDINARY_ROOMS or re.fullmatch(r"Bedroom \d", r) for r in rooms)
 
 
 def test_runs_on_the_websites_demo_database(tmp_path):

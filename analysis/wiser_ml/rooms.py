@@ -46,20 +46,24 @@ MIN_HOURS = 60                # fewer usable hours than this and a number isn't 
 MIN_RADIATOR_HOURS = 15       # full-power hours needed before trusting a radiator figure
 TERMS = ("loss", "wind", "sun", "radiator", "bypass", "daytime")
 
-# The repo is public, so results use "Room A", "Room B"... in alphabetical order
-# of the real names. The Conservatory keeps its name: the physics needs it, and
-# the whole-house write-up already mentions it.
-PUBLIC_NAMES = {"conservatory"}
+# The repo is public. Ordinary rooms keep their names; every other room (above
+# all bedrooms, often named after people) becomes "Bedroom 1", "Bedroom 2"...
+# Numbers follow the order the rooms are given in, so pass them in results order
+# (leakiest first): alphabetical order would hint at the real names.
+ORDINARY_ROOMS = {"lounge", "living room", "kitchen", "dining room", "conservatory", "hall", "landing", "office",
+                  "study", "bathroom", "top bathroom", "en suite", "utility"}
 
 
 def public_names(rooms):
-    """{room: label that gives nothing away}."""
+    """{room: a label that names nobody}."""
     out, n = {}, 0
-    for room in sorted(rooms):
-        if room.strip().lower() in PUBLIC_NAMES:
-            out[room] = room
+    for room in rooms:
+        plain = room.strip().lower()
+        if plain in ORDINARY_ROOMS:
+            out[room] = plain.capitalize()
         else:
-            out[room], n = "Room %s" % chr(ord("A") + n), n + 1
+            n += 1
+            out[room] = "Bedroom %d" % n
     return out
 
 

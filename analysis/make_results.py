@@ -5,7 +5,7 @@
     python make_results.py                         # made-up house, for trying it out
 
 Only summary figures and undated charts are written (see wiser_ml/report.py and
-rooms_report.py), and rooms are lettered; the key is printed, not saved. Takes about a minute.
+rooms_report.py), and bedrooms are numbered; the key is printed, not saved. Takes about a minute.
 Commit results/ after checking it.
 """
 import os
@@ -28,5 +28,6 @@ if __name__ == "__main__":
     print("wrote", report.write_results_page(daily, hourly, "results", month, source))
     page, result = rooms_report.write_results_page(raw, "results", month, source)
     print("wrote", page)
-    print("Key to the letters (keep private):",
-          ", ".join("%s = %s" % (v, k) for k, v in rooms.public_names(result).items()))
+    print("Key to the bedrooms (keep private):",
+          ", ".join("%s = %s" % (v, k) for k, v in rooms.public_names(result).items()
+                    if v.startswith("Bedroom")))

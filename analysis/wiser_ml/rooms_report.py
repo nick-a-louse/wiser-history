@@ -1,6 +1,6 @@
 """Write the room-by-room results page (Markdown + charts) for GitHub.
 
-The repo is public: rooms are lettered, not named (rooms.public_names), and no daily readings or routines are published.
+The repo is public: bedrooms are numbered, not named (rooms.public_names), and no daily readings or routines are published.
 """
 import pathlib
 
@@ -125,8 +125,8 @@ def write_results_page(raw, out_dir, generated_label, source_label, boot=300):
     rows = [
         "# Results: room by room",
         "",
-        "*Generated %s from %s by `analysis/make_results.py` (TECH-98). Rooms are lettered, "
-        "not named. Terms are explained in the [glossary](../GLOSSARY.md); the method is in "
+        "*Generated %s from %s by `analysis/make_results.py` (TECH-98). Bedrooms are numbered, "
+        "leakiest first. Terms are explained in the [glossary](../GLOSSARY.md); the method is in "
         "[`02_room_model.ipynb`](../02_room_model.ipynb).*" % (generated_label, source_label),
         "",
         "**Question:** how fast does each room lose heat, and how much do its radiator, the sun and the wind change that?",

@@ -33,8 +33,8 @@ notebook runs on, but its temperatures follow no real physics, so the numbers me
 ## Results
 
 `make_results.py` writes the results pages in [`results/`](results/): findings,
-model scores, charts and the most surprising days, with real dates. Rooms
-are lettered, not named: the script prints the key to the terminal and never saves it.
+model scores, charts and the most surprising days, with real dates. Bedrooms
+are numbered, not named: the script prints the key to the terminal and never saves it.
 
 ```bash
 cd analysis && python make_results.py data/wiser.db
