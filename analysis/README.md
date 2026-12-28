@@ -7,11 +7,12 @@ Machine-learning notebooks on the collector's database. They run on a laptop
 | Notebook | What it answers | Results |
 |---|---|---|
 | `01_energy_signature.ipynb` | How much gas the whole house burns for the weather: base load (hot water), heat-loss slope, balance temperature, wind and sun effects, tested month by month. Also the yardstick for the blinds and flow-temperature experiments. | [`results/01_energy_signature.md`](results/01_energy_signature.md) |
+| `02_room_model.ipynb` | How fast each room loses heat, and how much its radiator, the sun and the wind change that, tested on later weeks. Written up in [`docs/heating-ml-rooms.md`](../docs/heating-ml-rooms.md). | [`results/02_rooms.md`](results/02_rooms.md) |
 
 The code behind the notebooks is in `wiser_ml/` (`data.py` loads tidy daily tables,
-`signature.py` holds the models and the testing, `report.py` writes the results
-pages), and is covered by
-`tests/test_analysis.py`.
+`signature.py` holds the whole-house models, `rooms.py` the room-by-room one, and
+`report.py` and `rooms_report.py` write the results pages), and is covered by
+`tests/test_analysis.py` and `tests/test_rooms.py`.
 
 ## Running it
 
@@ -25,12 +26,15 @@ cd analysis && jupyter lab
 ```
 
 Without `analysis/data/wiser.db` the notebooks run on a **made-up house**
-(`wiser_ml.data.demo_daily`), so they can be tried anywhere.
+(`wiser_ml.data.demo_daily`, `wiser_ml.rooms.demo_raw`), so they can be tried anywhere.
+Set `WISER_DB` to use another database. `scripts/demo_data.py` makes one that the room
+notebook runs on, but its temperatures follow no real physics, so the numbers mean nothing.
 
 ## Results
 
 `make_results.py` writes the results pages in [`results/`](results/): findings,
-model scores, charts and the most surprising days, with real dates.
+model scores, charts and the most surprising days, with real dates. Bedrooms
+are numbered, not named: the script prints the key to the terminal and never saves it.
 
 ```bash
 cd analysis && python make_results.py data/wiser.db
