@@ -12,7 +12,7 @@ Machine-learning notebooks on the collector's database. They run on a laptop
 The code behind the notebooks is in `wiser_ml/` (`data.py` loads tidy daily tables,
 `signature.py` holds the whole-house models, `rooms.py` the room-by-room one, and
 `report.py` and `rooms_report.py` write the results pages), and is covered by
-`tests/test_analysis.py` and `tests/test_rooms.py`.
+`tests/test_analysis.py` and `tests/test_rooms.py`. `train.py` is covered by `tests/test_train.py`.
 
 ## Running it
 
@@ -39,6 +39,22 @@ are numbered, not named: the script prints the key to the terminal and never sav
 ```bash
 cd analysis && python make_results.py data/wiser.db
 ```
+
+## Training as one command
+
+`train.py` fits the room-by-room model without a notebook (TECH-100):
+
+```bash
+cd analysis && python train.py          # reads data/, writes output/, takes about a minute
+mlflow ui --backend-store-uri sqlite:///output/mlflow.db     # compare runs at http://localhost:5000
+```
+
+It follows SageMaker's *script mode*: the data comes from an input folder and the model goes to an
+output folder, both passed in as settings, so the same file is meant to run unchanged on a laptop or in AWS.
+Each run's settings, scores and charts are recorded with [MLflow](https://mlflow.org), in `output/`.
+Where MLflow isn't installed, as in SageMaker's scikit-learn container, they go only to `metrics.json`.
+
+`model.json` uses the real room names, so keep it private. Scores and printed output number the bedrooms.
 
 ## Before-and-after experiments
 
