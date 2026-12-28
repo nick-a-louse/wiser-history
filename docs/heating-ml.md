@@ -68,7 +68,7 @@ Fixing hot water at the measured figure, instead of letting the model guess, gav
 ## What's next
 
 1. **The blinds experiment** (running now). New blinds went into three bedrooms in October, closed overnight. With no other heating changes for about three weeks, the model's predictions become the "without blinds" yardstick for the gas actually used.
-2. **Room by room.** A heat model for each room (how fast it loses heat, how much sun and wind affect it), once the floor plan is drawn.
+2. **Room by room** (done, December 2026): [part 2](heating-ml-rooms.md) has a heat model for each room.
 3. **Lower radiator flow temperature**, as a second experiment, after the blinds.
 4. **The same model in the cloud.** A one-off run in AWS SageMaker (training job, model registry, batch predictions), with a budget alert and everything torn down afterwards, to show how a company would run it.
 

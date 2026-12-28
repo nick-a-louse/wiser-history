@@ -12,6 +12,8 @@ Terms used in the analysis notebooks and results pages, in plain English.
 | **Degree-day (heating degree-day, HDD)** | A measure of how cold a day was, relative to the balance temperature. One degree below it for a whole day is one degree-day; 5 °C below for 12 hours is 2.5. Here it's added up hour by hour, so a cold night counts even on a mild-looking day. Heating need is roughly proportional to degree-days. |
 | **Energy signature** | How much energy a building uses for the weather, usually shown as daily energy against outdoor temperature. It works like a fingerprint of the building and the way it's heated. |
 | **Heat-loss coefficient (W/K)** | How many watts of heat the house loses for each degree of difference between inside and outside. Lower means better insulated. Here it's estimated from gas use, assuming the boiler turns 88% of the gas into heat, so it's approximate. It's best for comparing before and after a change. |
+| **Time constant** | How many hours a room takes to lose about 63% of its lead over the outside temperature with the heating off. Longer means it holds heat better, though warm rooms around it help too. |
+| **Always-on (bypass) radiator** | A radiator with no thermostatic valve, so hot water always has somewhere to go. It heats its room whenever the boiler fires, whichever room asked. |
 | **kWh (kilowatt-hour)** | A unit of energy: 1 kW for 1 hour. Gas and electricity are both measured in kWh. |
 | **kWh/m² (sunshine)** | How much solar energy fell on each square metre of ground during the day. A dull winter day might be 0.5, a bright spring day 5 or more. |
 | **Combi boiler** | A boiler that heats radiators and also heats hot water on demand, with no hot-water tank. Gas use therefore includes hot water. |
@@ -39,6 +41,9 @@ Terms used in the analysis notebooks and results pages, in plain English.
 | **CV(RMSE)** | RMSE as a percentage of the average day's gas: the "typical miss in %". One of the two measures ASHRAE Guideline 14 uses to judge building energy models. |
 | **NMBE (normalised mean bias error)** | Whether a model systematically over- or under-predicts, as a % of the average. Close to 0 means no overall bias. ASHRAE Guideline 14's other measure. |
 | **Confidence interval (95%)** | The range the true value probably lies in, given the data. A wide interval means the data doesn't pin the number down well. |
+| **Bootstrap** | A way of getting a confidence interval: redo the whole calculation many times on days drawn at random (with repeats) from the real ones, and see how much the answer moves. |
+| **Confounding** | When two causes move together, so a model can credit one with the other's effect. |
+| **Grey-box model** | A model whose formula comes from physics but whose numbers are learned from data. |
 | **p-value** | Roughly, how likely an effect this big would be to show up by chance if it didn't really exist. Very small (e.g. below 0.01) means the effect is very unlikely to be chance. |
 | **HAC standard errors** | A way of calculating confidence intervals that allows for consecutive days being alike (a cold spell lasts days). Without it, the intervals come out too narrow. HAC stands for heteroskedasticity- and autocorrelation-consistent, also known as Newey–West. |
 
