@@ -227,6 +227,33 @@ The collected data feeds machine-learning notebooks in [`analysis/`](analysis/),
 - Write-up: [Machine learning on my heating data, part 1](docs/heating-ml.md)
 - Detailed results and charts: [`analysis/results/01_energy_signature.md`](analysis/results/01_energy_signature.md)
 
+### Also run once in AWS SageMaker
+
+The room-by-room model normally runs on a laptop. In December 2026 I also ran it once in AWS SageMaker, in London,
+to try the same steps a company would use in the cloud:
+
+```mermaid
+flowchart LR
+    A[Database backup<br/>private S3 bucket] --> B[Training job<br/>train.py]
+    B --> C[Model Registry]
+    C --> D[Batch transform<br/>predict.py]
+    D --> E[Predictions<br/>S3]
+    E --> F[Compared with<br/>the laptop's results]
+```
+
+- **Same code, same answers.** The unchanged [`train.py`](analysis/train.py) and [`predict.py`](analysis/predict.py) ran
+  in AWS's scikit-learn container. Every number in the model, and all 4,728 predictions, matched the laptop's
+  to within rounding error.
+- **Cost: about 1 US cent**, estimated from the list price. The two machines ran for 73 and 56 seconds.
+- **Why only once:** the data is small enough for a laptop, it shows when people are home, and anything
+  always on costs money every hour. The app doesn't depend on AWS for any of this.
+- **Limited access.** The job's role could read only the backup and its own results folder. The laptop signed in through
+  the browser with no stored keys, and could start only one type of small machine. A budget alert was set first.
+- **Torn down straight afterwards.** [`sagemaker_run.py`](analysis/sagemaker_run.py) starts the jobs, compares the results,
+  then deletes the model, registry entry, files and logs. It never creates an always-on endpoint.
+
+To run it yourself, see [`analysis/README.md`](analysis/README.md#running-it-once-in-aws-sagemaker).
+
 ## Development
 
 ```bash
