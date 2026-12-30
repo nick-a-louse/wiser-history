@@ -178,6 +178,12 @@ def test_a_dropped_connection_is_let_pass_but_not_for_ever(monkeypatch):
         sr.wait(describe, "s", 60, None)
 
 
+def test_cost_counts_the_machine_not_the_queue():
+    job = {"TransformStartTime": "2026-12-01T10:03:00.500000+00:00", "TransformEndTime": "2026-12-01T10:04:00+00:00"}
+    assert sr.machine_seconds(job, 300) == 60
+    assert sr.machine_seconds({}, 299.2) == 300
+
+
 def test_time_limits_keep_the_cost_under_the_agreed_dollar():
     assert (sr.TRAIN_LIMIT_S + sr.TRANSFORM_LIMIT_S) / 3600 * sr.USD_PER_HOUR < sr.MAX_USD == 1.0
 

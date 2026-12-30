@@ -14,6 +14,7 @@ deletes only what's listed there. Needs the AWS CLI, signed in with
 `aws login --profile wiser-sagemaker`; there are no keys or account details here.
 """
 import argparse
+import datetime
 import json
 import math
 import os
@@ -110,6 +111,16 @@ def wait(describe, status_key, limit_s, stop):
         if time.monotonic() - began > limit_s and status != "Stopping":
             stop()
         time.sleep(POLL_S)
+
+
+def machine_seconds(job, waited):
+    """How long a batch job's machine ran, which is what's billed. The wait for
+    AWS to find a machine isn't. Falls back to the whole wait if AWS doesn't say."""
+    try:
+        start, end = (datetime.datetime.fromisoformat(job[k]) for k in ("TransformStartTime", "TransformEndTime"))
+        return math.ceil((end - start).total_seconds())
+    except KeyError:
+        return math.ceil(waited)
 
 
 def check(aws=aws):
@@ -225,9 +236,9 @@ def run(bucket, data, local, out, boot=300, aws=aws):
                            "ContentType": "text/csv", "SplitType": "None"},
         "TransformOutput": {"S3OutputPath": s3 + "/predicted", "Accept": "text/csv"},
         "TransformResources": {"InstanceType": MACHINE, "InstanceCount": 1}})
-    wait(lambda: aws("sagemaker", "describe-transform-job", "--transform-job-name", run_id), "TransformJobStatus",
+    job = wait(lambda: aws("sagemaker", "describe-transform-job", "--transform-job-name", run_id), "TransformJobStatus",
          TRANSFORM_LIMIT_S, lambda: aws("sagemaker", "stop-transform-job", "--transform-job-name", run_id))
-    record.set(transform_seconds=math.ceil(time.monotonic() - began))      # start to finish: a little over what's billed
+    record.set(transform_seconds=machine_seconds(job, time.monotonic() - began))
 
     print("comparing")
     cloud = out / "cloud"
