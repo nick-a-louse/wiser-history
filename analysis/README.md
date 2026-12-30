@@ -12,7 +12,7 @@ Machine-learning notebooks on the collector's database. They run on a laptop
 The code behind the notebooks is in `wiser_ml/` (`data.py` loads tidy daily tables,
 `signature.py` holds the whole-house models, `rooms.py` the room-by-room one, and
 `report.py` and `rooms_report.py` write the results pages), and is covered by
-`tests/test_analysis.py` and `tests/test_rooms.py`. `train.py` is covered by `tests/test_train.py`.
+`tests/test_analysis.py` and `tests/test_rooms.py`. `train.py` and `predict.py` are covered by `tests/test_train.py` and `tests/test_predict.py`.
 
 ## Running it
 
@@ -55,6 +55,11 @@ Each run's settings, scores and charts are recorded with [MLflow](https://mlflow
 Where MLflow isn't installed, as in SageMaker's scikit-learn container, they go only to `metrics.json`.
 
 `model.json` uses the real room names, so keep it private. Scores and printed output number the bedrooms.
+
+`predict.py` uses the saved model to predict each room's hourly temperature change for the held-back weeks.
+It holds the functions SageMaker's batch jobs call, and `--compare` checks a batch job's answers against
+the ones worked out here. It shows that two runs agree, not how good the model is. Its files in
+`output/predict/` also use real room names.
 
 ## Before-and-after experiments
 
